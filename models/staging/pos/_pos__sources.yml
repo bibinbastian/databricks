@@ -3,10 +3,11 @@ sources:
   - name: pos
     database: RAW
     schema: POS
-    loaded_at_field: _loaded_at
-    freshness:
-      warn_after: {count: 6, period: hour}
-      error_after: {count: 24, period: hour}
+    config:
+      loaded_at_field: _loaded_at
+      freshness:
+        warn_after: {count: 6, period: hour}
+        error_after: {count: 24, period: hour}
     tables:
       - name: orders
       - name: menu_items
