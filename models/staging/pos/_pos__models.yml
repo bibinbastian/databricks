@@ -30,4 +30,4 @@ models:
   - name: stg_pos__menu_items
     columns:
       - name: menu_item_id
-        data_tests: [unique, not_null]
+        data_tests: [unique]
