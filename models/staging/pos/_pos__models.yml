@@ -1,0 +1,33 @@
+version: 2
+models:
+  - name: stg_pos__orders
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['closed', 'open', 'void']
+      - name: restaurant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_pos__restaurants')
+                field: restaurant_id
+              config:
+                severity: warn
+                
+
+  - name: stg_pos__restaurants
+    columns:
+      - name: restaurant_id
+        data_tests: [unique, not_null]
+
+  - name: stg_pos__menu_items
+    columns:
+      - name: menu_item_id
+        data_tests: [unique]
